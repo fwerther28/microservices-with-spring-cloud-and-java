@@ -11,6 +11,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.client.RestTemplate;
 
 @Tag(name = "Foo Bar Endpoint")
 @RestController
@@ -28,6 +29,8 @@ public class FooBarController {
     @Bulkhead(name = "default")
     public String fooBar() {
         logger.info("Request to foo-bar is received!");
+        new RestTemplate()
+                .getForEntity("http://localhost:8101/book-service/foo-bar", String.class);
         return "Foo Bar!!!";
     }
 
