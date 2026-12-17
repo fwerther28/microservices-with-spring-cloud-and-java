@@ -22,6 +22,7 @@ public class FooBarController {
     @Operation(summary = "Find a specific book by your ID")
     @GetMapping("/foo-bar")
     //@Retry(name = "default")
+    @Retry(name = "foo-bar")
     //@Retry(name = "foo-bar")
     //@Retry(name = "foo-bar", fallbackMethod = "fallbackMethod")
     //@CircuitBreaker(name = "default", fallbackMethod = "fallbackMethod")
@@ -29,9 +30,10 @@ public class FooBarController {
     @Bulkhead(name = "default")
     public String fooBar() {
         logger.info("Request to foo-bar is received!");
-        new RestTemplate()
-                .getForEntity("http://localhost:8101/book-service/foo-bar", String.class);
-        return "Foo Bar!!!";
+        var response = new RestTemplate()
+                .getForEntity("http://localhost:8080/book-service/foo-bar", String.class);
+        //return "Foo Bar!!!";
+        return response.getBody();
     }
 
     public String fallbackMethod(Exception ex) {
