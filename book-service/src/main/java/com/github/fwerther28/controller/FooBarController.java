@@ -22,12 +22,11 @@ public class FooBarController {
     @Operation(summary = "Find a specific book by your ID")
     @GetMapping("/foo-bar")
     //@Retry(name = "default")
-    @Retry(name = "foo-bar")
     //@Retry(name = "foo-bar")
-    //@Retry(name = "foo-bar", fallbackMethod = "fallbackMethod")
+    @Retry(name = "foo-bar", fallbackMethod = "fallbackMethod")
     //@CircuitBreaker(name = "default", fallbackMethod = "fallbackMethod")
     //@RateLimiter(name = "default")
-    @Bulkhead(name = "default")
+    //@Bulkhead(name = "default")
     public String fooBar() {
         logger.info("Request to foo-bar is received!");
         var response = new RestTemplate()
