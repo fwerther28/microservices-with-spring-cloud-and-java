@@ -23,8 +23,8 @@ public class FooBarController {
     @GetMapping("/foo-bar")
     //@Retry(name = "default")
     //@Retry(name = "foo-bar")
-    @Retry(name = "foo-bar", fallbackMethod = "fallbackMethod")
-    //@CircuitBreaker(name = "default", fallbackMethod = "fallbackMethod")
+    //@Retry(name = "foo-bar", fallbackMethod = "fallbackMethod")
+    @CircuitBreaker(name = "default", fallbackMethod = "fallbackMethod")
     //@RateLimiter(name = "default")
     //@Bulkhead(name = "default")
     public String fooBar() {
