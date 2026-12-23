@@ -24,15 +24,15 @@ public class FooBarController {
     //@Retry(name = "default")
     //@Retry(name = "foo-bar")
     //@Retry(name = "foo-bar", fallbackMethod = "fallbackMethod")
-    @CircuitBreaker(name = "default", fallbackMethod = "fallbackMethod")
-    //@RateLimiter(name = "default")
+    //@CircuitBreaker(name = "default", fallbackMethod = "fallbackMethod")
+    @RateLimiter(name = "default")
     //@Bulkhead(name = "default")
     public String fooBar() {
         logger.info("Request to foo-bar is received!");
-        var response = new RestTemplate()
+        /*var response = new RestTemplate()
                 .getForEntity("http://localhost:8080/book-service/foo-bar", String.class);
-        //return "Foo Bar!!!";
-        return response.getBody();
+        return response.getBody();*/
+        return "Foo Bar!!!";
     }
 
     public String fallbackMethod(Exception ex) {

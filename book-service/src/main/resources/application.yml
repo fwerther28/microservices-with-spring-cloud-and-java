@@ -59,6 +59,11 @@
       level: "%5p [${spring.application.name:},%X{traceId:-},%X{spanId:-}]"
 
   resilience4j:
+    ratelimiter:
+      instances:
+        default:
+          limit-for-period: 2
+          limit-refresh-period: 10s
     retry:
       instances:
         foo-bar:
